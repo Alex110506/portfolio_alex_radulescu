@@ -21,8 +21,11 @@ export default function Awards() {
         </ul>
         <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="border-b-[1.5px] border-ink px-5 py-[22px] sm:px-7 md:border-b-0 md:border-r-[1.5px]">
-            <div className="mb-2 font-mono text-[11px] font-semibold text-accent-deep">B.SC. COMPUTER ENGINEERING · 2025–</div>
+            <div className="mb-2 font-mono text-[11px] font-semibold text-accent-deep">
+              B.SC. COMPUTER ENGINEERING · 2025–2029 (EXPECTED)
+            </div>
             <div className="text-[17px] font-extrabold">Politehnica University Timișoara</div>
+            <div className="mt-1 text-[15px] font-semibold">GPA 9.6 / 10</div>
           </div>
           <div className="px-5 py-[22px] sm:px-7">
             <div className="mb-2 font-mono text-[11px] font-semibold text-accent-deep">HIGH SCHOOL DIPLOMA · 2021–2025</div>

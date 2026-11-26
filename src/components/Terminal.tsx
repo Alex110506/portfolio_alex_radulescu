@@ -24,11 +24,14 @@ const RESPONSES: Record<string, TermLine[]> = {
     line('  sudo hire-me — do it'),
   ],
   whoami: [
-    line('Alexandru-Marius Rădulescu. 20. Software engineer, Timișoara.'),
-    line('Full-stack + AI tooling. Currently: SWE intern @ Nokia.'),
+    line('Alexandru-Marius Rădulescu. 20. DevOps & software engineer, Timișoara.'),
+    line('Cloud infra + full-stack. Currently: DevOps intern @ Porsche Engineering.'),
     line(contact.availability + '.'),
   ],
-  projects: projects.map((p) => line(`${p.name.padEnd(18)} ${p.sub}${p.link ? `  ${p.link}` : ''}`)),
+  projects: projects.map((p) => {
+    const url = p.link ?? p.repo
+    return line(`${p.name.padEnd(18)} ${p.sub}${url ? `  ${url}` : ''}`)
+  }),
   stack: skills.map((group) => line(`${group.label.padEnd(10)} ${group.items.join(' · ')}`)),
   awards: awards.map((award) => line(`${award.year}  ${award.title}`)),
   contact: [

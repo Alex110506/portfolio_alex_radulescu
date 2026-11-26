@@ -9,8 +9,7 @@ export default function Contact() {
       <SectionLabel lines={['Get in', 'touch']} />
       <div className="px-5 py-8 lg:px-8 lg:py-10">
         <p className="mb-6 max-w-[40rem] text-pretty text-[clamp(19px,1.7vw,22px)] font-medium leading-[1.45]">
-          Hiring an intern or need something built? I'm open to internships and freelance work, in Timișoara or
-          remote.
+          Need something built? I'm open to freelance projects, in Timișoara or remote.
         </p>
         <EmailCopy />
         <a

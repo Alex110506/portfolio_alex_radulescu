@@ -20,7 +20,10 @@ export interface Project {
   sub: string
   badge: string
   featured?: boolean
+  // Live production site. Projects with one count as "live in production".
   link?: string
+  // Source code on GitHub.
+  repo?: string
   problem: string
   solution: string
   result: string
@@ -52,52 +55,63 @@ export const contact = {
   github: 'https://github.com/Alex110506',
   linkedin: 'https://www.linkedin.com/in/alexandru-r%C4%83dulescu-12b115264/',
   cv: '/uploads/cv-alex-radulescu.pdf',
-  availability: 'Open to internships & freelance · Timișoara or remote',
+  availability: 'Open to freelance projects · Timișoara or remote',
 }
 
 export const stats: Stat[] = [
   { value: '4+', label: 'Production systems shipped' },
   { value: '1st', label: 'iTEC 2026, web track', accent: true },
-  { value: '3', label: 'Olympiad medals' },
+  { value: '4', label: 'Olympiad medals & prizes' },
   { value: '3', label: 'Client sites live' },
 ]
 
 export const jobs: Job[] = [
   {
     num: '01',
-    role: 'Web Software Engineer Intern',
-    company: 'Nokia Networks SRL',
-    dates: '03/2026 – NOW',
-    points: [
-      'Built and maintained high-performance Python backend services with clean data processing.',
-      'Shipped interactive Power BI visualization suites turning raw system metrics into decisions.',
-      'Tuned MySQL / MariaDB performance with schema improvements and efficient query logic.',
-      'Cut manual deployment time with Jenkins automation pipelines.',
-    ],
+    role: 'DevOps Engineer Intern',
+    company: 'Porsche Engineering',
+    dates: '11/2026 – NOW',
+    points: ['Working on cloud infrastructure with Azure and Terraform.'],
   },
   {
     num: '02',
-    role: 'Full-Stack Developer',
-    company: 'Parohia Ortodoxă Română Sântana I (freelance)',
-    dates: '07/2026',
-    points: ['Parish website with a self-managed CMS, live in production.'],
-    caseStudy: 'parohia',
+    role: 'Software Engineer Intern (part-time)',
+    company: 'Nokia Networks SRL',
+    dates: '03/2026 – 10/2026',
+    points: [
+      'Built Python ETL pipelines handling up to 13M rows, keeping data intact and processing fast.',
+      'Wrote Selenium automations that took repetitive manual work off the team.',
+      'Improved on-premise infrastructure: added VM monitoring and scripts that bring services back up after a reboot.',
+      'Built Power BI dashboards reporting system metrics to stakeholders; configured Jenkins pipelines to automate deployments.',
+    ],
   },
   {
     num: '03',
+    role: 'Full-Stack Developer',
+    company: 'Parohia Ortodoxă Română Sântana I (freelance)',
+    dates: '07/2026',
+    points: [
+      'Parish website with a custom CMS, so the parish updates content and the photo gallery without a developer.',
+      'React (Vite, Tailwind CSS) frontend, FastAPI content API and a Python calendar scraper.',
+      'Dockerized services on Railway with MongoDB and Redis caching; admin secured with httpOnly-cookie JWT auth (bcrypt) and per-IP rate limiting.',
+    ],
+    caseStudy: 'parohia',
+  },
+  {
+    num: '04',
     role: 'AI & ML Trainee',
     company: 'Bitdefender × LigaAC Labs',
     dates: '04/2026 – 06/2026',
     points: [
-      'Intensive AI/ML program: data science (NumPy, Pandas), classical ML, deep learning (CNNs, Keras, TensorFlow).',
-      'Capstone InterroAI: local multi-agent desktop platform with RAG semantic file indexing (React, Electron, FastAPI, ChromaDB).',
-      'Built a self-correcting Plan → Code → Verify agent loop with sandboxed pytest execution.',
+      'Intensive AI/ML training program: data science, classical ML and deep learning (TensorFlow).',
+      'Capstone InterroAI: hybrid desktop–cloud coding agent (Electron, React, FastAPI) with a privacy-preserving indexing pipeline on Azure and pgvector.',
+      'Built a self-correcting Plan → Code → Verify agent loop that auto-fixes errors with pytest and ruff.',
     ],
     caseStudy: 'interroai',
   },
   {
-    num: '04',
-    role: 'Full-Stack Developer',
+    num: '05',
+    role: 'Full-Stack Developer & DevOps',
     company: 'Jade Intimo — Rus S Anca PFA (freelance)',
     dates: '12/2025 – 02/2026',
     points: [
@@ -108,12 +122,12 @@ export const jobs: Job[] = [
     caseStudy: 'jade-intimo',
   },
   {
-    num: '05',
+    num: '06',
     role: 'Full-Stack Developer',
     company: 'Masco-Baits S.R.L. (freelance)',
     dates: '05/2025 – 08/2025',
     points: [
-      'Production SEO-optimized e-commerce on React, Express and MySQL with a deeply relational normalized schema.',
+      'SEO-optimized e-commerce on React, Express and MySQL that has registered 500+ orders, built on a normalized relational schema.',
       'Server-side RBAC admin: live stock tracking, content management, multi-state order fulfillment.',
       'Transactional email pipelines, GDPR-compliant data handling, multi-channel checkout (COD + IBAN).',
     ],
@@ -128,21 +142,26 @@ export const projects: Project[] = [
     sub: 'Real-time collaborative cloud IDE',
     badge: 'iTEC 2026 · 1ST PLACE · LEAD DEV',
     featured: true,
+    repo: 'https://github.com/Alex110506/vibecodium',
     problem:
       'Teams at hackathons lose hours wiring up shared dev environments — no common editor, no safe code execution, no deploys.',
     solution:
-      'High-concurrency monorepo (Bun Workspaces, Turborepo): React 19 frontend, Hono/Drizzle backend, live collaborative coding via Y-Monaco + xterm.js over WebSockets, Docker-sandboxed execution (2 GB / 3 s caps) and an LLM tool-calling layer with Accept/Reject diff overlays.',
-    result: '1st place, iTEC 2026 Web Track. One-click Vercel deploys straight from the editor.',
+      'Bun/Turborepo monorepo with a React 19 frontend and a Hono backend (Drizzle, MongoDB, Auth0). Yjs CRDT sync over WebSockets gives live cursors and a shared PTY terminal (xterm.js, node-pty). Every run gets a fresh Docker container (network off, 2 GB RAM, 3 s timeout), gated by a security scanner that blocks dangerous code before it executes. An AI agent with a streamed (SSE) tool loop reads files, writes code and runs commands, surfacing its edits as Accept/Reject diffs in the editor.',
+    result:
+      '1st place, iTEC 2026 Web Track. Sandboxed execution for 6 languages and one-click Vercel deploys straight from the editor.',
     stack: [
       'React 19',
       'Hono',
+      'Yjs CRDT',
       'WebSockets',
       'Docker',
-      'LLM tools',
       'Bun',
       'Turborepo',
       'Drizzle',
-      'Y-Monaco',
+      'MongoDB',
+      'Auth0',
+      'xterm.js',
+      'SSE',
       'Vercel API',
     ],
     images: [
@@ -159,13 +178,14 @@ export const projects: Project[] = [
   {
     id: 'interroai',
     name: 'InterroAI',
-    sub: 'Local multi-agent desktop platform',
+    sub: 'Hybrid desktop–cloud coding agent',
     badge: 'BITDEFENDER CAPSTONE',
+    repo: 'https://github.com/Alex110506/InterroAI',
     problem: 'Cloud AI coding assistants typically require uploading entire codebases off-device, while local setups risk exposing platform API keys and lack scalable indexing.',
     solution:
-      'Hybrid desktop-cloud architecture pairing an Electron/React UI and local Python/FastAPI runtime with Azure Container Apps. Features incremental, AST-aware indexing over Azure Service Bus and PostgreSQL (pgvector) that stores only vector hashes and line ranges—keeping raw source code strictly on the local disk. Implements intent classification and a sandboxed Plan ➔ Code ➔ Verify loop with autonomous multi-round self-correction via ruff and pytest.',
+      'A strictly decoupled runtime: the Electron/React app and a local FastAPI runtime own every disk operation (sandboxed editing, testing, git), while cloud-hosted services on Azure run the LLM gateway, authentication and indexing. An asynchronous indexing pipeline (Azure Blob Storage, Service Bus, PostgreSQL/pgvector with row-level security) indexes code without ever storing raw source files. A self-correcting Plan → Code → Verify agent loop auto-fixes its own errors with pytest and ruff.',
     result: 'Private, local-first code modification — autonomous agent workflows running directly on disk without exposing source code to cloud indexes or leaking model keys.',
-    stack: ['React', 'Electron', 'FastAPI', 'PostgreSQL', 'RAG', 'Message Queues'],
+    stack: ['Electron', 'React', 'FastAPI', 'Azure', 'pgvector', 'Service Bus', 'Blob Storage', 'RAG', 'pytest · ruff'],
     images: [
       {
         name: 'interro',
@@ -182,7 +202,7 @@ export const projects: Project[] = [
     problem:
       'A local church from my city needed one platform to unify its calendar and events so the community can see them, share the parish’s history and information, offer contact details, and welcome newcomers.',
     solution:
-      'Three decoupled Dockerized services on Railway: a React (Vite, Tailwind CSS) one-page site with a hidden admin dashboard, a FastAPI CMS API with httpOnly-cookie JWT auth and Redis-backed rate limiting, and a monthly Python scraper that keeps the Orthodox feast calendar fresh. Redis-first reads with MongoDB fallback, write-through saves, gallery uploads to Cloudflare R2.',
+      'Three decoupled Dockerized services on Railway: a React (Vite, Tailwind CSS) one-page site with a hidden admin dashboard, a FastAPI CMS API with httpOnly-cookie JWT auth (bcrypt) and per-IP rate limiting, and a monthly Python scraper that keeps the Orthodox feast calendar fresh. Redis-first reads with MongoDB fallback, write-through saves, gallery uploads to Cloudflare R2.',
     result:
       'Live at parohia-santana-1.ro — the parish edits every section itself and the feast calendar updates automatically every month.',
     stack: ['React 19', 'FastAPI', 'MongoDB', 'Redis', 'Docker', 'Vite', 'Tailwind CSS', 'Cloudflare R2', 'BeautifulSoup', 'Railway'],
@@ -230,7 +250,7 @@ export const projects: Project[] = [
       'A bait manufacturer selling through Facebook needed a proper storefront: deep product hierarchies, reviews, multi-state orders, and admin workflows.',
     solution:
       'Production e-commerce on React, Express and MySQL with a normalized relational schema; server-side RBAC admin with live stock tracking and order fulfillment; transactional email pipelines, GDPR-compliant data handling, COD + IBAN checkout.',
-    result: 'Live at masco-baits.ro — the brand’s full catalog online with automated fulfillment.',
+    result: 'Live at masco-baits.ro — 500+ orders registered, with the brand’s full catalog online and automated fulfillment.',
     stack: ['React', 'Node.js', 'Express', 'MySQL', 'SEO', 'RBAC', 'Transactional email'],
     images: [
       {
@@ -247,10 +267,10 @@ export const projects: Project[] = [
 
 export const skills: SkillGroup[] = [
   { label: 'LANGUAGES', items: ['JavaScript / TS', 'Python', 'Java', 'C', 'SQL'] },
-  { label: 'FRONTEND', items: ['React', 'Tailwind CSS', 'HTML / CSS'] },
+  { label: 'DEVOPS', items: ['Docker', 'Azure · AWS', 'Terraform', 'Git · Linux', 'Railway · Cloudflare', 'Jenkins CI/CD'] },
   { label: 'BACKEND', items: ['Node.js', 'Express', 'Hono', 'FastAPI', 'Spring'] },
-  { label: 'DATA', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'ChromaDB', 'Drizzle ORM'] },
-  { label: 'DEVOPS', items: ['Docker', 'Git · Linux', 'Railway · Render', 'Cloudflare', 'Jenkins CI/CD'] },
+  { label: 'DATA', items: ['PostgreSQL', 'MySQL / MariaDB', 'MongoDB', 'Vector DBs (pgvector)', 'Drizzle ORM'] },
+  { label: 'FRONTEND', items: ['React', 'Tailwind CSS', 'HTML / CSS'] },
 ]
 
 export const awards: Award[] = [
@@ -262,5 +282,6 @@ export const awards: Award[] = [
   },
   { year: '2025', title: 'National Informatics Olympiad — 55th / 100', tag: 'ALGO' },
   { year: '2025', title: 'First Prize — County Informatics Olympiad', tag: 'ALGO' },
+  { year: '2024', title: 'Second Prize — County Informatics Olympiad', tag: 'ALGO' },
   { year: '2023', title: 'Bronze — National IT Olympiad, TIC Section', tag: 'ICT' },
 ]

@@ -122,6 +122,17 @@ function ProjectCard({ project }: { project: Project }) {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
+          {project.repo && (
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap border border-white px-3.5 font-mono text-xs font-semibold text-white hover:bg-white hover:text-ink md:min-h-0 md:py-[5px]"
+            >
+              GITHUB <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
         </div>
       </div>
       {project.images.length > 0 && <ImageStrip project={project} />}

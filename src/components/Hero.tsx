@@ -10,8 +10,8 @@ export default function Hero() {
         <div className="flex flex-col justify-between border-ink px-5 pb-8 pt-8 sm:pl-8 sm:pt-12 lg:border-r-[3px]">
           <div>
             <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="bg-ink px-2.5 py-1 font-mono text-xs text-white">TIMIȘOARA / ARAD, RO</span>
-              <span className="border-[1.5px] border-ink px-2.5 py-1 font-mono text-xs">SOFTWARE ENGINEER</span>
+              <span className="bg-ink px-2.5 py-1 font-mono text-xs text-white">TIMIȘOARA, RO</span>
+              <span className="border-[1.5px] border-ink px-2.5 py-1 font-mono text-xs">DEVOPS &amp; SOFTWARE ENGINEER</span>
               <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase text-accent-deep">
                 <span aria-hidden="true" className="h-2 w-2 flex-none bg-accent-deep" />
                 {contact.availability}
@@ -24,9 +24,9 @@ export default function Hero() {
           </div>
           <div className="mt-7 flex flex-wrap items-end justify-between gap-6 sm:mt-9">
             <p className="max-w-[520px] text-pretty text-[clamp(18px,1.6vw,20px)] font-medium leading-[1.45]">
-              I build full-stack web apps and AI tooling that ship. Software Engineer intern at <strong>Nokia</strong>, AI/ML
-              trainee at <strong>Bitdefender</strong>, 1st place at iTEC 2026 and a two-time national olympiad bronze
-              medalist.
+              I build cloud infrastructure and full-stack apps that ship. DevOps Engineer intern at{' '}
+              <strong>Porsche Engineering</strong>, working with Azure and Terraform, after backend and data engineering at{' '}
+              <strong>Nokia</strong>. 1st place at iTEC 2026 and a two-time national olympiad bronze medalist.
             </p>
             <div className="flex flex-none flex-col items-end gap-1">
               <a
