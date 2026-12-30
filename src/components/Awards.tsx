@@ -1,37 +1,50 @@
-import SectionLabel from './SectionLabel'
+import Paper from './Paper'
 import { awards } from '../data/content'
+import type { Tone } from '../stage/paper'
+
+const TONES: Tone[] = ['verm', 'cream', 'cream', 'sun', 'cream', 'cream']
+const PRINTS = ['itecify-1', 'interro', 'church-1', 'jade-2', 'masco-1']
 
 export default function Awards() {
   return (
-    <section id="awards" className="grid grid-cols-1 border-b-[3px] border-ink lg:grid-cols-[280px_1fr]">
-      <SectionLabel sticky lines={['Honours', '& Study']} />
-      <div>
-        <ul>
-          {awards.map((award) => (
-            <li
-              key={award.title}
-              data-reveal
-              className="grid grid-cols-1 gap-2 border-b-[1.5px] border-ink px-5 py-[18px] transition-colors duration-200 hover:bg-white sm:grid-cols-[110px_1fr_auto] sm:items-center sm:gap-5 sm:px-7"
-            >
-              <span className="font-display text-[26px] text-accent">{award.year}</span>
-              <span className="text-[17px] font-bold">{award.title}</span>
-              <span className="w-fit border-[1.5px] border-ink px-2.5 py-1 font-mono text-[11px]">{award.tag}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          <div className="border-b-[1.5px] border-ink px-5 py-[22px] sm:px-7 md:border-b-0 md:border-r-[1.5px]">
-            <div className="mb-2 font-mono text-[11px] font-semibold text-accent-deep">
-              B.SC. COMPUTER ENGINEERING · 2025–2029 (EXPECTED)
-            </div>
-            <div className="text-[17px] font-extrabold">Politehnica University Timișoara</div>
-            <div className="mt-1 text-[15px] font-semibold">GPA 9.6 / 10</div>
-          </div>
-          <div className="px-5 py-[22px] sm:px-7">
-            <div className="mb-2 font-mono text-[11px] font-semibold text-accent-deep">HIGH SCHOOL DIPLOMA · 2021–2025</div>
-            <div className="text-[17px] font-extrabold">C.N. "Preparandia – D. Țichindeal", Arad</div>
-          </div>
+    <section data-sec="awards" className="sec sec-awards" aria-labelledby="awards-title">
+      <span id="awards" data-nav-target data-rest className="rest" />
+      <div data-stage className="stage awards-stage">
+        <div className="night-head">
+          <h2 id="awards-title">
+            <i data-anchor="awards" className="dot" aria-hidden="true" />
+            Hung up to keep
+          </h2>
+          <p>Olympiads through high school, then a hackathon win.</p>
         </div>
+        <div data-back-track className="line line-back" aria-hidden="true">
+          {PRINTS.map((name, i) => (
+            <div key={name} className="hang" style={{ '--drop': `${[8, 22, 14, 26, 10][i]}px` } as React.CSSProperties}>
+              <div data-note data-rot={[-2, 1.5, -1, 2, -1.5][i]} className="sheet back-print">
+                <Paper tone="cream" seed={300 + i * 7} media={<img src={`/assets/shots/${name}-960.jpg`} alt="" loading="lazy" />} />
+              </div>
+            </div>
+          ))}
+        </div>
+        <ul data-track className="line line-front">
+          {awards.map((award, i) => {
+            const [place, event] = award.title.split(' — ')
+            return (
+              <li key={award.title} className="hang" style={{ '--drop': `${[10, 34, 18, 40, 14, 30][i]}px` } as React.CSSProperties}>
+                <div data-note data-rot={[-1.4, 1.2, -0.8, 1.6, -1.8, 1][i]} className="sheet note">
+                  <Paper tone={TONES[i]} seed={400 + i * 17}>
+                    <i className="pin" aria-hidden="true" />
+                    <div className="note-text">
+                      <p className="note-year">{award.year}</p>
+                      <h3>{event.includes('/') ? event : place}</h3>
+                      <p>{event.includes('/') ? place : event}</p>
+                    </div>
+                  </Paper>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )

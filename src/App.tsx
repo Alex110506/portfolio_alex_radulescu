@@ -1,46 +1,82 @@
-import Nav from './components/Nav'
-import Hero from './components/Hero'
-import Proof from './components/Proof'
-import About from './components/About'
-import Experience from './components/Experience'
-import CaseStudies from './components/CaseStudies'
-import Contact from './components/Contact'
-import Skills from './components/Skills'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import Awards from './components/Awards'
-import Terminal from './components/Terminal'
-import Footer from './components/Footer'
-import { useReveal } from './hooks/useReveal'
-import { SpeedInsights } from "@vercel/speed-insights/react"
-import { Analytics } from "@vercel/analytics/react"
+import Cloud from './components/Cloud'
+import Contact from './components/Contact'
+import Hero from './components/Hero'
+import Nav from './components/Nav'
+import Path from './components/Path'
+import ProjectDetail from './components/ProjectDetail'
+import Toolkit from './components/Toolkit'
+import Work from './components/Work'
+import { projects } from './data/content'
+import { startStage } from './stage/engine'
+import { grain } from './stage/paper'
 
+function useHash() {
+  return useSyncExternalStore(
+    (notify) => {
+      window.addEventListener('hashchange', notify)
+      return () => window.removeEventListener('hashchange', notify)
+    },
+    () => window.location.hash,
+  )
+}
 
 export default function App() {
-  useReveal()
+  const skyRef = useRef<HTMLDivElement>(null)
+  const backRef = useRef<HTMLCanvasElement>(null)
+  const frontRef = useRef<HTMLCanvasElement>(null)
+  const progressRef = useRef<HTMLDivElement>(null)
+  const [section, setSection] = useState('')
+  const [night, setNight] = useState(false)
+  const [star, setStar] = useState(-1)
+
+  const hash = useHash()
+  const project = projects.find((item) => hash === `#work/${item.id}`)
+
+  useEffect(() => {
+    document.documentElement.style.setProperty('--grain', `url(${grain().toDataURL()})`)
+    return startStage({
+      back: backRef.current!,
+      front: frontRef.current!,
+      sky: skyRef.current!,
+      clouds: Array.from(document.querySelectorAll<HTMLElement>('.scene [data-cloud]')),
+      progress: progressRef.current!,
+      onSection: setSection,
+      onNight: setNight,
+      onStar: setStar,
+    })
+  }, [])
 
   return (
     <>
-      <a
-        href="#main"
-        className="fixed left-3 top-3 z-[60] inline-flex min-h-11 -translate-y-[200%] items-center bg-ink px-4 font-mono text-xs font-semibold text-white focus-visible:translate-y-0"
-      >
-        SKIP TO CONTENT
+      <a href="#work" className="skip">
+        Skip to my work
       </a>
-      <Nav />
-      <div className="h-[56px]" />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <div className="scene" aria-hidden="true">
+        <div ref={skyRef} className="sky" />
+        <Cloud seed={1} width={820} className="cloud-a" />
+        <Cloud seed={2} width={760} className="cloud-b" />
+        <Cloud seed={3} width={980} className="cloud-c" />
+        <div className="grain" />
+        <canvas ref={backRef} className="layer" />
+      </div>
+      <Nav active={section} night={night} />
+      <div ref={progressRef} className={`progress ${night ? 'is-night' : ''}`} aria-hidden="true" />
+      <main>
         <Hero />
-        <Proof />
-        <About />
-        <CaseStudies />
-        <Contact />
-        <Experience />
-        <Skills />
+        <Work />
+        <Toolkit />
+        <Path reached={star} />
         <Awards />
-        <Terminal />
+        <Contact />
       </main>
-      <Footer />
-      <Analytics/>
-      <SpeedInsights/>
+      <canvas ref={frontRef} className="layer layer-front" aria-hidden="true" />
+      <ProjectDetail project={project} />
+      <Analytics />
+      <SpeedInsights />
     </>
   )
 }

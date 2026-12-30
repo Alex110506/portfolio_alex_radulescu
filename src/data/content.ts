@@ -2,6 +2,8 @@ export interface Job {
   num: string
   role: string
   company: string
+  // Name on the timeline, where the full company line would not fit.
+  short: string
   dates: string
   points: string[]
   // Anchor id of the matching case study, when the job has one.
@@ -31,7 +33,9 @@ export interface Project {
   images: ProjectImage[]
 }
 
+// One halftone word in the toolkit section, with what it stands for.
 export interface SkillGroup {
+  word: string
   label: string
   items: string[]
 }
@@ -40,12 +44,6 @@ export interface Award {
   year: string
   title: string
   tag: string
-}
-
-export interface Stat {
-  value: string
-  label: string
-  accent?: boolean
 }
 
 export const contact = {
@@ -58,18 +56,12 @@ export const contact = {
   availability: 'Open to freelance projects · Timișoara or remote',
 }
 
-export const stats: Stat[] = [
-  { value: '4+', label: 'Production systems shipped' },
-  { value: '1st', label: 'iTEC 2026, web track', accent: true },
-  { value: '4', label: 'Olympiad medals & prizes' },
-  { value: '3', label: 'Client sites live' },
-]
-
 export const jobs: Job[] = [
   {
     num: '01',
     role: 'DevOps Engineer Intern',
     company: 'Porsche Engineering',
+    short: 'Porsche Engineering',
     dates: '11/2026 – NOW',
     points: ['Working on cloud infrastructure with Azure and Terraform.'],
   },
@@ -77,6 +69,7 @@ export const jobs: Job[] = [
     num: '02',
     role: 'Software Engineer Intern (part-time)',
     company: 'Nokia Networks SRL',
+    short: 'Nokia',
     dates: '03/2026 – 10/2026',
     points: [
       'Built Python ETL pipelines handling up to 13M rows, keeping data intact and processing fast.',
@@ -89,6 +82,7 @@ export const jobs: Job[] = [
     num: '03',
     role: 'Full-Stack Developer',
     company: 'Parohia Ortodoxă Română Sântana I (freelance)',
+    short: 'Parohia Sântana I',
     dates: '07/2026',
     points: [
       'Parish website with a custom CMS, so the parish updates content and the photo gallery without a developer.',
@@ -101,6 +95,7 @@ export const jobs: Job[] = [
     num: '04',
     role: 'AI & ML Trainee',
     company: 'Bitdefender × LigaAC Labs',
+    short: 'Bitdefender',
     dates: '04/2026 – 06/2026',
     points: [
       'Intensive AI/ML training program: data science, classical ML and deep learning (TensorFlow).',
@@ -113,6 +108,7 @@ export const jobs: Job[] = [
     num: '05',
     role: 'Full-Stack Developer & DevOps',
     company: 'Jade Intimo — Rus S Anca PFA (freelance)',
+    short: 'Jade Intimo',
     dates: '12/2025 – 02/2026',
     points: [
       'Full-stack e-commerce: React storefront + admin, Node.js backend, Drizzle ORM, Neon PostgreSQL, Cloudflare R2 media.',
@@ -125,6 +121,7 @@ export const jobs: Job[] = [
     num: '06',
     role: 'Full-Stack Developer',
     company: 'Masco-Baits S.R.L. (freelance)',
+    short: 'Masco Baits',
     dates: '05/2025 – 08/2025',
     points: [
       'SEO-optimized e-commerce on React, Express and MySQL that has registered 500+ orders, built on a normalized relational schema.',
@@ -266,11 +263,21 @@ export const projects: Project[] = [
 ]
 
 export const skills: SkillGroup[] = [
-  { label: 'LANGUAGES', items: ['JavaScript / TS', 'Python', 'Java', 'C', 'SQL'] },
-  { label: 'DEVOPS', items: ['Docker', 'Azure · AWS', 'Terraform', 'Git · Linux', 'Railway · Cloudflare', 'Jenkins CI/CD'] },
-  { label: 'BACKEND', items: ['Node.js', 'Express', 'Hono', 'FastAPI', 'Spring'] },
-  { label: 'DATA', items: ['PostgreSQL', 'MySQL / MariaDB', 'MongoDB', 'Vector DBs (pgvector)', 'Drizzle ORM'] },
-  { label: 'FRONTEND', items: ['React', 'Tailwind CSS', 'HTML / CSS'] },
+  {
+    word: 'build',
+    label: 'Languages, backend, frontend',
+    items: ['JavaScript / TS', 'Python', 'Java', 'C', 'SQL', 'Node.js', 'Express', 'Hono', 'FastAPI', 'Spring', 'React', 'Tailwind CSS', 'HTML / CSS'],
+  },
+  {
+    word: 'ship',
+    label: 'Delivery',
+    items: ['Docker', 'Jenkins CI/CD', 'Git', 'Linux', 'Railway', 'Cloudflare'],
+  },
+  {
+    word: 'run',
+    label: 'Cloud and data',
+    items: ['Azure', 'AWS', 'Terraform', 'PostgreSQL', 'MySQL / MariaDB', 'MongoDB', 'pgvector', 'Drizzle ORM'],
+  },
 ]
 
 export const awards: Award[] = [
@@ -284,4 +291,45 @@ export const awards: Award[] = [
   { year: '2025', title: 'First Prize — County Informatics Olympiad', tag: 'ALGO' },
   { year: '2024', title: 'Second Prize — County Informatics Olympiad', tag: 'ALGO' },
   { year: '2023', title: 'Bronze — National IT Olympiad, TIC Section', tag: 'ICT' },
+]
+
+export interface Milestone {
+  when: string
+  name: string
+  title: string
+  points: string[]
+  caseStudy?: string
+}
+
+// "03/2026 – 10/2026" → 202603
+const startOf = (job: Job) => Number(job.dates.slice(3, 7) + job.dates.slice(0, 2))
+
+const [firstJob, ...laterJobs] = [...jobs]
+  .sort((a, b) => startOf(a) - startOf(b))
+  .map(
+    (job): Milestone => ({
+      when: job.dates.replace('NOW', 'now'),
+      name: job.short,
+      title: `${job.role}, ${job.company}`,
+      points: job.points,
+      caseStudy: job.caseStudy,
+    }),
+  )
+
+// The night-sky timeline, oldest first: school and work on one line.
+export const milestones: Milestone[] = [
+  {
+    when: '2021 – 2025',
+    name: 'High school',
+    title: 'C.N. "Preparandia – D. Țichindeal", Arad',
+    points: ['High school diploma, with four olympiad medals and prizes along the way.'],
+  },
+  firstJob,
+  {
+    when: '2025 – 2029',
+    name: 'Politehnica',
+    title: 'B.Sc. Computer Engineering, Politehnica University Timișoara',
+    points: ['Studying now, with a GPA of 9.6 / 10. Expected to graduate in 2029.'],
+  },
+  ...laterJobs,
 ]

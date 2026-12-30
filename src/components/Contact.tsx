@@ -1,24 +1,53 @@
-import SectionLabel from './SectionLabel'
 import EmailCopy from './EmailCopy'
+import Paper from './Paper'
+import Terminal from './Terminal'
 import { contact } from '../data/content'
 
-// Sits right after the case studies so the ask follows the proof.
 export default function Contact() {
   return (
-    <section id="contact" className="grid grid-cols-1 border-b-[3px] border-ink lg:grid-cols-[280px_1fr]">
-      <SectionLabel lines={['Get in', 'touch']} />
-      <div className="px-5 py-8 lg:px-8 lg:py-10">
-        <p className="mb-6 max-w-[40rem] text-pretty text-[clamp(19px,1.7vw,22px)] font-medium leading-[1.45]">
-          Need something built? I'm open to freelance projects, in Timișoara or remote.
+    <section data-sec="contact" id="contact" data-nav-target className="sec-contact" aria-labelledby="contact-title">
+      <div className="contact-top">
+        <p className="wordmark" aria-hidden="true">
+          alexr<i data-anchor="contact" className="dot" />codes
         </p>
+        <h2 id="contact-title">Got a hard problem?</h2>
+        <p>I’m open to freelance projects, in Timișoara or remote.</p>
         <EmailCopy />
-        <a
-          href={contact.cv}
-          download="CV-Alex-Radulescu.pdf"
-          className="mt-2 inline-flex min-h-11 items-center gap-2 border-2 border-ink px-4 font-mono text-xs font-semibold tracking-[.08em] hover:bg-ink hover:text-white"
-        >
-          DOWNLOAD CV <span aria-hidden="true">↓</span>
-        </a>
+        <ul className="contact-links">
+          <li>
+            <a href={contact.cv} download="CV-Alex-Radulescu.pdf" className="link">
+              Download my CV
+            </a>
+          </li>
+          <li>
+            <a href={contact.github} target="_blank" rel="noopener noreferrer" className="link">
+              GitHub<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="link">
+              LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <a href={`tel:${contact.phone}`} className="link">
+              {contact.phoneDisplay}
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div className="contact-papers">
+        <div className="sheet end-verm" style={{ transform: 'rotate(4deg)' }}>
+          <Paper tone="verm" seed={501} />
+        </div>
+        <div className="sheet end-dots" style={{ transform: 'rotate(-3deg)' }}>
+          <Paper tone="cream" seed={502} dots />
+        </div>
+        <div className="sheet end-ink" style={{ transform: 'rotate(-1deg)' }}>
+          <Paper tone="ink" seed={503}>
+            <Terminal />
+          </Paper>
+        </div>
       </div>
     </section>
   )
