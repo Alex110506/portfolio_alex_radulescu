@@ -1,6 +1,7 @@
 import { clamp, css, ease, easeOut, lerp, mix, rng, seg } from './math'
 import type { RGB } from './math'
 import { DOTTED, LETTERS } from './letters'
+import { holdViewport } from './viewport'
 
 const INK: RGB = [23, 23, 31]
 const CREAM: RGB = [247, 242, 230]
@@ -636,15 +637,17 @@ export function startStage(options: StageOptions) {
   }
 
   let resizeTimer = 0
-  const observer = new ResizeObserver(() => {
+  const remeasure = () => {
     window.clearTimeout(resizeTimer)
     resizeTimer = window.setTimeout(() => {
       measure()
       if (reduced.matches) renderStill()
     }, 80)
-  })
+  }
+  const observer = new ResizeObserver(remeasure)
 
   born = performance.now()
+  const releaseViewport = holdViewport(remeasure)
   start()
   observer.observe(document.body)
   reduced.addEventListener('change', start)
@@ -662,6 +665,7 @@ export function startStage(options: StageOptions) {
     cancelAnimationFrame(frame)
     window.clearTimeout(resizeTimer)
     observer.disconnect()
+    releaseViewport()
     window.removeEventListener('scroll', renderStill)
     reduced.removeEventListener('change', start)
     document.removeEventListener('focusin', onFocus)

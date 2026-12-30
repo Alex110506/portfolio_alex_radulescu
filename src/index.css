@@ -55,7 +55,7 @@
 .scene {
   position: fixed;
   inset: 0;
-  height: 100lvh;
+  height: max(100lvh, 100 * var(--lvh, 1lvh));
   z-index: -1;
   overflow: hidden;
 }
@@ -97,7 +97,7 @@
 }
 .layer-front {
   position: fixed;
-  height: 100lvh;
+  height: max(100lvh, 100 * var(--lvh, 1lvh));
   z-index: 20;
   pointer-events: none;
 }
@@ -191,25 +191,25 @@ html:not(.motion) .layer-front {
 }
 .stage {
   position: relative;
-  min-height: 100svh;
+  min-height: calc(100 * var(--svh, 1svh));
   overflow: clip;
 }
 .motion .stage {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: calc(100 * var(--svh, 1svh));
 }
 .motion .sec-hero {
-  height: 300svh;
+  height: calc(300 * var(--len, 1svh));
 }
 .motion .sec-work {
-  height: 330svh;
+  height: calc(330 * var(--len, 1svh));
 }
 .motion .sec-toolkit {
-  height: 340svh;
+  height: calc(340 * var(--len, 1svh));
 }
 .motion .sec-awards {
-  height: 330svh;
+  height: calc(330 * var(--len, 1svh));
 }
 
 /* Where a nav link lands: the scroll position at which the pinned stage has settled. */
@@ -218,19 +218,19 @@ html:not(.motion) .layer-front {
   top: 0;
 }
 .motion .sec-hero .rest {
-  top: 156svh;
+  top: calc(156 * var(--len, 1svh));
 }
 .motion .sec-work .rest {
-  top: 138svh;
+  top: calc(138 * var(--len, 1svh));
 }
 .motion .sec-toolkit .rest {
-  top: 160svh;
+  top: calc(160 * var(--len, 1svh));
 }
 .motion .sec-path .rest {
-  top: 16svh;
+  top: calc(16 * var(--len, 1svh));
 }
 .motion .sec-awards .rest {
-  top: 14svh;
+  top: calc(14 * var(--len, 1svh));
 }
 
 .sheet {
@@ -290,7 +290,7 @@ html:not(.motion) .dot,
 .hero-title {
   position: absolute;
   left: var(--gutter);
-  top: clamp(96px, 14svh, 130px);
+  top: clamp(96px, 14 * var(--svh, 1svh), 130px);
 }
 .hero-title h1 {
   font-size: min(12.3vw, clamp(50px, 8.4vw, 124px));
@@ -337,7 +337,7 @@ html:not(.motion) .dot,
 }
 .hero-prompt {
   position: relative;
-  padding: clamp(20px, 5svh, 48px) 12px 0 9.8vw;
+  padding: clamp(20px, 5 * var(--svh, 1svh), 48px) 12px 0 9.8vw;
   font-family: var(--font-mono);
   font-size: clamp(12px, 1.15vw, 18px);
   color: var(--color-cream);
@@ -416,8 +416,8 @@ html:not(.motion) .dot,
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(14px, 3svh, 30px);
-  padding: calc(var(--nav-h) + 4px) var(--gutter) clamp(20px, 4svh, 48px);
+  gap: clamp(14px, 3 * var(--svh, 1svh), 30px);
+  padding: calc(var(--nav-h) + 4px) var(--gutter) clamp(20px, 4 * var(--svh, 1svh), 48px);
 }
 .work-intro {
   display: flex;
@@ -474,7 +474,7 @@ html:not(.motion) .dot,
   flex-direction: column;
   align-items: flex-start;
   gap: 7px;
-  padding: 0 clamp(16px, 2vw, 32px) clamp(20px, 3.4svh, 38px) clamp(20px, 2.6vw, 44px);
+  padding: 0 clamp(16px, 2vw, 32px) clamp(20px, 3.4 * var(--svh, 1svh), 38px) clamp(20px, 2.6vw, 44px);
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .card:hover .card-text {
@@ -541,7 +541,7 @@ html:not(.motion) .dot,
   gap: clamp(36px, 6vw, 96px);
   max-width: 1500px;
   margin-inline: auto;
-  padding: clamp(28px, 8svh, 84px) var(--gutter) 72px;
+  padding: clamp(28px, 8 * var(--svh, 1svh), 84px) var(--gutter) 72px;
 }
 .detail-nav {
   display: flex;
@@ -582,7 +582,7 @@ html:not(.motion) .dot,
   position: relative;
   display: block;
   width: 100%;
-  margin-top: clamp(0px, 7svh, 70px);
+  margin-top: clamp(0px, 7 * var(--svh, 1svh), 70px);
   aspect-ratio: 3 / 2.25;
   text-align: left;
 }
@@ -693,7 +693,7 @@ button.pile {
   font-size: 18px;
 }
 .path-stage {
-  padding: clamp(90px, 13svh, 128px) var(--gutter) 40px;
+  padding: clamp(90px, 13 * var(--len, 1svh), 128px) var(--gutter) 40px;
 }
 .star button {
   text-align: left;
@@ -772,11 +772,11 @@ button.pile {
 
 @media (min-width: 900px) and (min-height: 700px) {
   .motion .sec-path {
-    height: 350svh;
+    height: calc(350 * var(--len, 1svh));
   }
   .motion .path-stage {
     position: sticky;
-    height: 100svh;
+    height: calc(100 * var(--svh, 1svh));
   }
   .motion .chart {
     position: absolute;
@@ -871,7 +871,7 @@ button.pile {
 /* --- Awards -------------------------------------------------------------------------------- */
 
 .awards-stage {
-  padding: clamp(90px, 13svh, 128px) var(--gutter) 40px;
+  padding: clamp(90px, 13 * var(--svh, 1svh), 128px) var(--gutter) 40px;
 }
 .line {
   display: flex;
@@ -924,7 +924,7 @@ html:not(.motion) .line-front {
 }
 .note {
   width: min(400px, 78vw);
-  height: clamp(250px, 38svh, 340px);
+  height: clamp(250px, 38 * var(--svh, 1svh), 340px);
 }
 .motion .line {
   position: absolute;
@@ -982,7 +982,7 @@ html:not(.motion) .line-front {
   overflow: clip;
 }
 .contact-top {
-  min-height: 78svh;
+  min-height: calc(78 * var(--len, 1svh));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1203,8 +1203,8 @@ html:not(.motion) .line-front {
   .motion .toolkit-stage {
     display: flex;
     flex-direction: column;
-    gap: clamp(8px, 2svh, 28px);
-    padding: calc(var(--nav-h) + 12px) var(--gutter) clamp(12px, 2.5svh, 40px);
+    gap: clamp(8px, 2 * var(--svh, 1svh), 28px);
+    padding: calc(var(--nav-h) + 12px) var(--gutter) clamp(12px, 2.5 * var(--svh, 1svh), 40px);
   }
   .motion .words {
     flex: 1;
@@ -1218,11 +1218,11 @@ html:not(.motion) .line-front {
     width: auto;
   }
   .motion .toolkit-panel h2 {
-    font-size: clamp(34px, 6svh, 60px);
+    font-size: clamp(34px, 6 * var(--svh, 1svh), 60px);
   }
   .toolkit-panel p {
     margin-top: 8px;
-    font-size: clamp(14.5px, 2.2svh, 17px);
+    font-size: clamp(14.5px, 2.2 * var(--svh, 1svh), 17px);
     line-height: 1.42;
   }
   .word {
@@ -1230,11 +1230,11 @@ html:not(.motion) .line-front {
     line-height: 1;
   }
   .motion .word {
-    font-size: clamp(40px, 8.4svh, 120px);
+    font-size: clamp(40px, 8.4 * var(--svh, 1svh), 120px);
   }
   .word-caption {
     width: auto;
-    font-size: clamp(13.5px, 2svh, 16px);
+    font-size: clamp(13.5px, 2 * var(--svh, 1svh), 16px);
   }
   .motion .word-ship {
     margin-left: 24px;
@@ -1246,36 +1246,36 @@ html:not(.motion) .line-front {
     top: 37%;
   }
   .contact-top {
-    min-height: 72svh;
+    min-height: calc(72 * var(--len, 1svh));
   }
   .end-ink {
     height: 380px;
   }
 }
-@media (max-width: 899px) and (max-height: 580px) {
-  .motion .toolkit-panel p {
+@media (max-width: 899px) {
+  .is-tiny.motion .toolkit-panel p {
     display: none;
   }
 }
-@media (max-width: 899px) and (max-height: 720px) {
-  .card-sub {
+@media (max-width: 899px) {
+  .is-short .card-sub {
     display: none;
   }
 }
 
 /* Without motion the hero collage and toolkit become ordinary, readable layouts. */
 html:not(.motion) .sec-hero {
-  min-height: calc(128svh + 480px);
+  min-height: calc(128 * var(--len, 1svh) + 480px);
 }
 html:not(.motion) .sec-hero .stage {
-  height: 100svh;
+  height: calc(100 * var(--svh, 1svh));
   overflow: visible;
 }
 html:not(.motion) .sec-hero .rest {
-  top: calc(128svh - 100px);
+  top: calc(128 * var(--len, 1svh) - 100px);
 }
 html:not(.motion) .about {
-  top: 128svh;
+  top: calc(128 * var(--len, 1svh));
   translate: none;
 }
 html:not(.motion) .statement,
@@ -1307,7 +1307,7 @@ html:not(.motion) .word-caption {
 /* Laptops with little height: smaller dotted words, wider captions, so the rows keep apart. */
 @media (min-width: 900px) and (max-height: 879px) {
   .motion .word {
-    font-size: min(10vw, 15svh);
+    font-size: min(10vw, 15 * var(--svh, 1svh));
   }
   .motion .word-build .word-caption,
   .motion .word-run .word-caption {
