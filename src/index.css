@@ -1198,34 +1198,46 @@ html:not(.motion) .line-front {
   .statement {
     top: 26%;
   }
-  .toolkit-panel {
-    top: 80px;
-    right: var(--gutter);
+  /* Stacked rather than placed by percentage, so the rows never run into each other
+     when browser toolbars take part of the height. */
+  .motion .toolkit-stage {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 2svh, 28px);
+    padding: calc(var(--nav-h) + 12px) var(--gutter) clamp(12px, 2.5svh, 40px);
+  }
+  .motion .words {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+  .motion .toolkit-panel,
+  .motion .words li {
+    position: static;
     width: auto;
   }
+  .motion .toolkit-panel h2 {
+    font-size: clamp(34px, 6svh, 60px);
+  }
   .toolkit-panel p {
-    margin-top: 10px;
-    font-size: 16px;
+    margin-top: 8px;
+    font-size: clamp(14.5px, 2.2svh, 17px);
+    line-height: 1.42;
   }
   .word {
     font-size: 76px;
     line-height: 1;
   }
+  .motion .word {
+    font-size: clamp(40px, 8.4svh, 120px);
+  }
   .word-caption {
-    width: calc(100vw - var(--gutter) * 2 - 24px);
-    font-size: 15px;
+    width: auto;
+    font-size: clamp(13.5px, 2svh, 16px);
   }
-  .word-build {
-    left: var(--gutter);
-    top: 34%;
-  }
-  .word-ship {
-    left: calc(var(--gutter) + 24px);
-    top: 58%;
-  }
-  .word-run {
-    left: var(--gutter);
-    top: 78%;
+  .motion .word-ship {
+    margin-left: 24px;
   }
   .motion .line-front {
     top: 50%;
@@ -1238,6 +1250,11 @@ html:not(.motion) .line-front {
   }
   .end-ink {
     height: 380px;
+  }
+}
+@media (max-width: 899px) and (max-height: 580px) {
+  .motion .toolkit-panel p {
+    display: none;
   }
 }
 @media (max-width: 899px) and (max-height: 720px) {

@@ -121,7 +121,9 @@ export function startStage(options: StageOptions) {
   let sections = {} as Record<SectionName, Section>
   let skyKeys: [number, RGB[], number][] = []
   let navTops: [number, string][] = []
-  let restPhoto = { x: 0, y: 0, w: 0 }
+  let restPhoto = { x: 0, y: 0 }
+  // Where the portrait ends up beside, or on phones below, the About text.
+  let aboutPhoto = { x: 0, y: 0, scale: 1 }
   let titleBottom = 0
   let trackSpan = 0
   let backSpan = 0
@@ -238,7 +240,17 @@ export function startStage(options: StageOptions) {
       restPhoto = {
         x: photo.offsetLeft + photo.offsetWidth / 2,
         y: photo.offsetTop + photo.offsetHeight / 2,
-        w: photo.offsetWidth,
+      }
+      const { offsetWidth: w, offsetHeight: h } = photo
+      if (W < 900 && el.about) {
+        // Browser toolbars can leave little room under the text. The picture shrinks to fit,
+        // and on the shortest screens runs off the bottom edge instead of covering the text.
+        const top = el.about.offsetTop + el.about.offsetHeight + 22
+        const height = Math.min((W * 0.52 * h) / w, Math.max(H - top - 24, 150))
+        aboutPhoto = { x: W * 0.5, y: Math.max(H * 0.72, top + height / 2), scale: height / h }
+        if (aboutPhoto.y + height / 2 > H - 24) aboutPhoto.y = top + height / 2
+      } else {
+        aboutPhoto = { x: W * 0.75, y: H * 0.54, scale: Math.min((W * 0.25) / w, (H * 0.68) / h) }
       }
     }
     titleBottom = el.title ? el.title.offsetTop + el.title.offsetHeight : 0
@@ -362,14 +374,13 @@ export function startStage(options: StageOptions) {
     fade(el.title, 1 - seg(p, 0.1, 0.28), -40 * seg(p, 0.1, 0.28))
     fade(el.scrollCue, 1 - seg(p, 0.02, 0.12))
     const t = ease(seg(p, 0.12, 0.62))
-    const small = W < 900
     for (const paper of el.heroPapers) {
       const rest = Number(paper.dataset.rot)
       if (paper.dataset.heroPaper === 'photo') {
         // The portrait stays behind and becomes the About picture.
-        const scale = lerp(1, small ? (W * 0.52) / restPhoto.w : Math.min((W * 0.25) / restPhoto.w, (H * 0.68) / paper.offsetHeight), t)
-        const x = lerp(0, W * (small ? 0.5 : 0.75) - restPhoto.x, t)
-        const y = lerp(0, H * (small ? 0.72 : 0.54) - restPhoto.y, t)
+        const scale = lerp(1, aboutPhoto.scale, t)
+        const x = lerp(0, aboutPhoto.x - restPhoto.x, t)
+        const y = lerp(0, aboutPhoto.y - restPhoto.y, t)
         paper.style.transform = `translate3d(${x}px,${y}px,0) rotate(${lerp(rest, 3, t)}deg) scale(${scale})`
         continue
       }
